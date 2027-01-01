@@ -1,0 +1,12 @@
+---
+const files = import.meta.glob<string>('../assets/icons/*.svg', { eager: true, query: '?raw', import: 'default' });
+
+const symbols = Object.entries(files)
+  .map(([path, svg]) => {
+    const name = path.split('/').at(-1)!.replace('.svg', '');
+    return svg.replace('<svg xmlns="http://www.w3.org/2000/svg"', `<symbol id="i-${name}"`).replace('</svg>', '</symbol>');
+  })
+  .join('');
+---
+
+<svg hidden aria-hidden="true" set:html={symbols} />

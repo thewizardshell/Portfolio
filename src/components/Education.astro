@@ -1,0 +1,20 @@
+---
+import CompanyLogo from './CompanyLogo.astro';
+import education from '../data/education.json';
+---
+
+<section class="block" id="educacion">
+  <div class="shell">
+    <h2>Educación</h2>
+    <ol class="history">
+      {education.map((e) => (
+        <li class="role">
+          <time>{e.date}</time>
+          <CompanyLogo file={e.logo} />
+          <div><h3>{e.title}</h3><p>{e.institution}</p></div>
+          <p>{e.description}{e.thesis && <>{` ${e.thesis.text} `}<a class="link" href={e.thesis.href}>{e.thesis.label}</a>.</>}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

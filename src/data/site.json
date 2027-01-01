@@ -1,0 +1,28 @@
+{
+  "url": "https://vctroa.cl",
+  "name": "Vicente Roa",
+  "lang": "es",
+  "locale": "es_CL",
+  "googleVerification": "cT9ZON0cv33ocvfwfHPzyhgVNXR2UtwAYGBfeRHEXwg",
+  "twitter": "@VicenteRoa6",
+  "pages": {
+    "home": {
+      "title": "Vicente Roa, Tech Lead y AI Engineer",
+      "description": "Portafolio de Vicente Roa, Tech Lead en Santiago de Chile. Ingeniería de software, sistemas multiagente y arquitectura de inteligencia artificial."
+    },
+    "blog": {
+      "title": "Blog de Vicente Roa: software, agentes de IA y open source",
+      "heading": "Blog",
+      "description": "Artículos de Vicente Roa sobre agentes de IA, arquitectura de software y herramientas de terminal, con las decisiones técnicas detrás de cada proyecto."
+    },
+    "contact": {
+      "title": "Contacto, Vicente Roa",
+      "description": "Escríbele a Vicente Roa para consultoría TI, agentes de IA, aplicaciones web, automatización de procesos y herramientas a medida."
+    },
+    "notFound": {
+      "title": "Página no encontrada, Vicente Roa",
+      "heading": "Esta página no existe",
+      "description": "La dirección cambió o está mal escrita."
+    }
+  }
+}

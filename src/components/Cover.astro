@@ -1,0 +1,10 @@
+---
+interface Props {
+  name: string;
+  alt?: string;
+}
+
+const { name, alt } = Astro.props;
+---
+
+<div class="dither cover" data-cover={name}><canvas role={alt && 'img'} aria-label={alt} aria-hidden={alt ? undefined : 'true'}></canvas></div>

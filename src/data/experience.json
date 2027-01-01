@@ -1,0 +1,109 @@
+[
+  {
+    "date": "Abr. 2025 a hoy",
+    "company": "Romero y Asociados",
+    "subtitle": "LegalTech",
+    "logo": "romero.webp",
+    "positions": [
+      {
+        "title": "Tech Lead",
+        "date": "Abr. 2026 a hoy",
+        "achievements": [
+          "Soy el referente técnico del equipo: reviso código y oriento las decisiones de arquitectura.",
+          "Trabajo en soluciones de inteligencia artificial.",
+          "Hago de puente entre el equipo y gerencia en los temas técnicos."
+        ],
+        "technologies": []
+      },
+      {
+        "title": "Desarrollador de Software",
+        "date": "Abr. 2025 a abr. 2026",
+        "achievements": [
+          "Desarrollé una aplicación web interna que automatiza el análisis de procesos legales a partir de documentos PDF.",
+          "Implementé alertas en tiempo real y la validación de archivos con IA."
+        ],
+        "technologies": [
+          { "name": "NestJS", "icon": "nestjs" },
+          { "name": "React", "icon": "react" },
+          { "name": "Redux Toolkit", "icon": "redux" },
+          { "name": "AWS (S3, Textract, Bedrock)", "icon": "amazonaws" },
+          { "name": "MCP", "icon": "modelcontextprotocol" },
+          { "name": "LangChain", "icon": "langchain" }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "Ene. 2024 a hoy",
+    "company": "Azetheral Technology",
+    "subtitle": "Freelance Software Engineer",
+    "logo": "azetheral.webp",
+    "positions": [
+      {
+        "achievements": [
+          "Emprendimiento propio junto a otro desarrollador full stack.",
+          "Hacemos sitios y sistemas a medida para clientes de distintos rubros."
+        ],
+        "technologies": [
+          { "name": "Next.js", "icon": "nextdotjs" },
+          { "name": "NestJS", "icon": "nestjs" },
+          { "name": "Supabase", "icon": "supabase" }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "Oct. 2024 a mar. 2025",
+    "company": "Banco Ripley Chile",
+    "subtitle": "Ingeniero de datos, práctica profesional",
+    "logo": "banco-ripley.webp",
+    "positions": [
+      {
+        "achievements": [
+          "Migré datos desde SQL Server a AWS Redshift.",
+          "Procesé y analicé datos con Python como parte de la migración."
+        ],
+        "technologies": [
+          { "name": "Python", "icon": "python" },
+          { "name": "Pandas", "icon": "pandas" },
+          { "name": "SQL Server", "icon": "microsoftsqlserver" },
+          { "name": "AWS Redshift", "icon": "amazonredshift" },
+          { "name": "DBeaver", "icon": "dbeaver" }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "Ene. a mar. 2024",
+    "company": "Underfire Services",
+    "subtitle": "Desarrollador de software",
+    "logo": "underfire.webp",
+    "positions": [
+      {
+        "achievements": [
+          "Lideré el desarrollo de una aplicación que extrae datos de los PDF de SAP y los pasa a Excel.",
+          "Organicé el proyecto con Scrum, en cinco sprints semanales."
+        ],
+        "technologies": [
+          { "name": "Electron", "icon": "electron" },
+          { "name": "Firebase", "icon": "firebase" }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "Dic. 2023 a ene. 2024",
+    "company": "COMULSA",
+    "subtitle": "Práctica laboral",
+    "logo": "comulsa.webp",
+    "positions": [
+      {
+        "achievements": [
+          "Di soporte técnico y gestioné el inventario informático.",
+          "Monitoreé redes e impresoras, y apoyé medidas de seguridad."
+        ],
+        "technologies": [{ "name": "UniFi", "icon": "ubiquiti" }]
+      }
+    ]
+  }
+]

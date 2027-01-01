@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { image } from '../lib/images';
+import { absolute, baseSchema } from '../lib/schema';
+import profile from '../data/profile.json';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  og: string;
+  schema?: object[];
+  article?: { published: Date; modified: Date; tags: string[] };
+  bodyClass?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, og, schema = [], article, bodyClass, noindex } = Astro.props;
+const canonical = absolute(path);
+const ogImage = absolute(`/og/${og}.png`);
+const portrait = await getImage({ src: image(profile.portrait.image), width: 900, format: 'png' });
+const graph = { '@context': 'https://schema.org', '@graph': [...baseSchema(portrait.src), ...schema] };
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="author" content={profile.fullName} />
+    <meta name="theme-color" content={bodyClass === 'contacting' ? '#263a32' : '#d7d8d0'} />
+    <meta name="google-site-verification" content={site.googleVerification} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.published.toISOString()} />
+        <meta property="article:modified_time" content={article.modified.toISOString()} />
+        <meta property="article:author" content={site.url} />
+        {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+      </>
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.twitter} />
+    <meta name="twitter:creator" content={site.twitter} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
+    {/* Tapa la página antes del primer cuadro, con el último cuadro de la página anterior si lo hay. La destapa si main.js no llega a tomar el control. */}
+    <script is:inline>
+      (root => {
+        const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        if (back || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('inked', 'veiled');
+        setTimeout(() => document.querySelector('.ink.on') || root.classList.remove('inked', 'veiled'), 2500);
+        const [time, fill, frame] = (sessionStorage.ink || '').split(' ');
+        sessionStorage.removeItem('ink');
+        if (!frame) return;
+        root.dataset.ink = `${time} ${fill}`;
+        root.style.setProperty('--frame', `url(${frame})`);
+      })(document.documentElement);
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <canvas class="ink" aria-hidden="true"></canvas>
+    <a class="skip" href="#inicio">Saltar al contenido</a>
+    <Header path={path} />
+    <main id="inicio"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

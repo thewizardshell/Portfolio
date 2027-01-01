@@ -1,0 +1,143 @@
+{
+  "featured": [
+    {
+      "id": "froggit",
+      "name": "Froggit",
+      "tagline": "TUI de Git",
+      "description": "Una TUI de Git escrita en Go con Bubble Tea y Lip Gloss: control de versiones visual, navegación por teclado e integración con GitHub CLI y Copilot para mensajes de commit.",
+      "logo": "froggit-logo.webp",
+      "image": "froggit.webp",
+      "stillImage": "froggit-quieto.webp",
+      "imageAlt": "Froggit en la terminal: revisar cambios, escribir el mensaje y hacer commit",
+      "facts": [
+        { "label": "Lenguaje", "value": "Go", "icon": "go" },
+        { "label": "Estrellas en GitHub", "value": "485" },
+        { "label": "Forks", "value": "36" },
+        { "label": "Licencia", "value": "MIT" }
+      ],
+      "links": [
+        { "label": "Repositorio", "href": "https://github.com/thewizardshell/froggit" },
+        { "label": "Documentación", "href": "https://froggit-docs.vercel.app/" }
+      ]
+    },
+    {
+      "id": "settdb",
+      "name": "SettDB",
+      "tagline": "Cliente SQL nativo",
+      "description": "Cliente SQL nativo de escritorio para consultar, explorar esquemas y editar datos. Compara bases de desarrollo y producción, genera el script de migración y muestra cada cambio de la IA antes de aplicarlo.",
+      "logo": "settdb-logo.webp",
+      "image": "settdb.webp",
+      "imageAlt": "SettDB: explorador de bases de datos, editor SQL y tabla de resultados",
+      "facts": [
+        { "label": "Hecho con", "value": "Rust y GPUI", "icon": "rust" },
+        { "label": "Tipo", "value": "App nativa de escritorio" },
+        { "label": "Plataformas", "value": "macOS, Windows y Linux" },
+        { "label": "Estado", "value": "En desarrollo" }
+      ],
+      "links": []
+    }
+  ],
+  "main": [
+    {
+      "id": "nexolit",
+      "name": "Nexolit",
+      "tagline": "Oficina virtual 2D",
+      "date": "oct. 2026 a hoy",
+      "description": "Oficina virtual 2D para equipos remotos, en el navegador. Cada persona tiene un avatar, se mueve por el mapa y habla con quien tiene cerca gracias al audio por proximidad.",
+      "image": "nexolit.webp",
+      "link": { "label": "nexolit.cl", "href": "https://nexolit.cl" }
+    },
+    {
+      "id": "playditto",
+      "name": "PlayDitto",
+      "tagline": "Estadísticas de Pokémon VGC",
+      "date": "abr. 2026 a hoy",
+      "description": "Estadísticas competitivas de Pokémon VGC con datos de Smogon: uso, movimientos, objetos y compañeros de equipo, la evolución del meta desde 2017 y un teambuilder con análisis por IA.",
+      "image": "playditto.webp",
+      "link": { "label": "playditto.com", "href": "https://playditto.com" }
+    },
+    {
+      "id": "book-of-souls",
+      "name": "Book of Souls",
+      "tagline": "Estadísticas de Deadlock",
+      "date": "nov. 2026 a hoy",
+      "description": "Estadísticas de Deadlock calculadas sobre partidas reales del parche actual: tier list, winrates por rango, builds de cada héroe y perfiles de jugadores. En español e inglés.",
+      "image": "book-of-souls.webp",
+      "link": { "label": "bookofsouls.vercel.app", "href": "https://bookofsouls.vercel.app" }
+    },
+    {
+      "id": "mascotag",
+      "name": "Mascotag",
+      "date": "mar. 2025 a hoy",
+      "description": "Aplicación web para registrar y encontrar mascotas perdidas mediante placas NFC, tipo de animal y estado de salud.",
+      "image": "mascotag.webp",
+      "link": { "label": "mascotag.cl", "href": "https://mascotag.cl" }
+    }
+  ],
+  "more": [
+    {
+      "id": "songs-of-sheikah",
+      "name": "Songs of Sheikah",
+      "date": "nov. 2026",
+      "description": "Guía interactiva de las canciones de Ocarina of Time, con el ritmo del juego y una ocarina para tocar con el teclado.",
+      "image": "songs-of-sheikah.webp",
+      "link": { "label": "Ver sitio", "href": "https://songs-of-sheikah.vercel.app/" }
+    },
+    {
+      "id": "songs-of-kishin",
+      "name": "Songs of Kishin",
+      "date": "nov. 2026",
+      "description": "La misma idea para Majora’s Mask: notas, ritmo y dónde se aprende cada canción.",
+      "image": "songs-of-kishin.webp",
+      "link": { "label": "Ver sitio", "href": "https://songs-of-kishin.vercel.app/" }
+    },
+    {
+      "id": "capalabs",
+      "name": "Capalabs",
+      "date": "2025",
+      "description": "Aplicación web para personalizar y cotizar llaveros impresos en 3D.",
+      "image": "capalabs.webp",
+      "link": { "label": "Ver sitio", "href": "https://capalabs.cl" }
+    },
+    {
+      "id": "tendencia",
+      "name": "Tendencia Roller",
+      "date": "2024 a 2025",
+      "description": "Tienda para personalizar y cotizar cortinas roller.",
+      "image": "tendencia-roller.webp",
+      "link": { "label": "Ver sitio", "href": "https://www.tendenciaroller.cl/" }
+    },
+    {
+      "id": "voluntariado-chile",
+      "name": "Voluntariado Chile",
+      "date": "2025",
+      "description": "Conecta a personas que quieren hacer voluntariado con organizaciones que necesitan apoyo.",
+      "image": "voluntariado-chile.webp",
+      "link": { "label": "Ver sitio", "href": "https://voluntariadochile.cl/" }
+    },
+    {
+      "id": "doctorchat",
+      "name": "DoctorChat",
+      "date": "2024",
+      "description": "Proyecto de título: citas médicas con un chatbot que recomienda especialista según los síntomas.",
+      "image": "doctorchat.webp",
+      "link": { "label": "Repositorio", "href": "https://github.com/thewizardshell/DoctorChat" }
+    },
+    {
+      "id": "cardiocare-ia",
+      "name": "CardioCare IA",
+      "date": "2023 a 2024",
+      "description": "Evaluación de riesgo cardiovascular a partir de datos médicos y de estilo de vida.",
+      "image": "cardiocare-ia.webp",
+      "link": { "label": "Repositorio", "href": "https://github.com/thewizardshell/CardioCare-IA" }
+    },
+    {
+      "id": "dotfiles",
+      "name": "Dotfiles",
+      "date": "Lua, terminal",
+      "description": "Mi entorno de trabajo: Neovim, tmux, Ghostty, i3 y Zsh.",
+      "scene": "panes",
+      "link": { "label": "Repositorio", "href": "https://github.com/thewizardshell/dotfiles" }
+    }
+  ]
+}

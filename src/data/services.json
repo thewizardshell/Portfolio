@@ -1,0 +1,51 @@
+{
+  "consulting": {
+    "title": "Consultoría TI",
+    "description": "Para equipos y empresas que tienen que tomar una decisión técnica y quieren una segunda mirada antes de invertir tiempo y dinero.",
+    "scene": "lens",
+    "areas": [
+      { "title": "Arquitectura", "description": "Revisar un sistema que ya existe o definir cómo partir uno nuevo." },
+      { "title": "Adopción de IA", "description": "Ver en qué procesos sirve, en cuáles no y qué se necesita para usarla." },
+      { "title": "Datos y procesos", "description": "Encontrar qué se puede automatizar y ordenar la información para hacerlo." },
+      { "title": "Guía al equipo", "description": "Revisión de código, elección de tecnologías y apoyo técnico a desarrolladores." }
+    ],
+    "button": "Consultar"
+  },
+  "developmentTitle": "También desarrollo",
+  "development": [
+    {
+      "title": "Agentes e IA",
+      "description": "Agentes que deciden qué hacer, usan tus herramientas y reparten el trabajo entre subagentes. Lo que tiene que ser exacto lo resuelve el código.",
+      "scene": "split",
+      "examples": [
+        { "label": "PlayDitto", "href": "#playditto" },
+        { "label": "DoctorChat", "href": "#doctorchat" }
+      ]
+    },
+    {
+      "title": "Aplicaciones web",
+      "description": "Desde la base de datos hasta la interfaz: plataformas, paneles internos, tiendas y cotizadores.",
+      "scene": "web",
+      "examples": [
+        { "label": "Nexolit", "href": "#nexolit" },
+        { "label": "Mascotag", "href": "#mascotag" },
+        { "label": "Tendencia Roller", "href": "#tendencia" }
+      ]
+    },
+    {
+      "title": "Automatización y datos",
+      "description": "Procesos que hoy se hacen a mano: extraer información de documentos, mover datos entre sistemas y armar pipelines.",
+      "scene": "trace",
+      "examples": [{ "label": "Underfire Services y Banco Ripley", "href": "#experiencia" }]
+    },
+    {
+      "title": "Herramientas a medida",
+      "description": "Aplicaciones de escritorio y de terminal para equipos que necesitan algo que no existe o que no les calza.",
+      "scene": "hook",
+      "examples": [
+        { "label": "Froggit", "href": "#froggit" },
+        { "label": "SettDB", "href": "#settdb" }
+      ]
+    }
+  ]
+}

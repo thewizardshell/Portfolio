@@ -1,0 +1,27 @@
+---
+import { getImage } from 'astro:assets';
+import picture from '../assets/pulpo.webp';
+import profile from '../data/profile.json';
+import projects from '../data/projects.json';
+
+const octopus = await getImage({ src: picture, width: 1024, quality: 70 });
+const index = [...projects.featured, ...projects.main].flatMap((p) =>
+  'tagline' in p ? [{ id: p.id, name: p.name, tagline: p.tagline }] : [],
+);
+---
+
+<section class="hero">
+  <div class="hero-art dither" id="pulpo" aria-hidden="true"><img src={octopus.src} alt="" fetchpriority="high" /><canvas></canvas></div>
+  <div class="shell">
+    <div class="hero-copy">
+      <h1>{profile.name}</h1>
+      <p>{profile.headline}</p>
+      <div class="place">
+        <svg viewBox="0 0 11 14" aria-hidden="true"><path d="M3 0h5v1h2v2h1v4h-1v2H9v2H8v2H7v1H4v-1H3v-2H2V9H1V7H0V3h1V1h2zM4 3v4h3V3z" fill-rule="evenodd"></path></svg>{profile.location.label}<time id="hora" data-zone={profile.location.timeZone}></time>
+      </div>
+    </div>
+    <nav class="index" aria-label="Índice de proyectos">
+      {index.map((p, i) => <a href={`#${p.id}`} data-arm={i}><b>{p.name}</b><span>{p.tagline}</span></a>)}
+    </nav>
+  </div>
+</section>

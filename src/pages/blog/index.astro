@@ -1,0 +1,35 @@
+---
+import '../../styles/blog.css';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import { formatDate, getPosts } from '../../lib/blog';
+import { breadcrumbSchema, pageSchema } from '../../lib/schema';
+import site from '../../data/site.json';
+
+const { title, heading, description } = site.pages.blog;
+const posts = await getPosts();
+const schema = [
+  pageSchema('Blog', '/blog', title, description),
+  breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: heading, path: '/blog' }]),
+];
+---
+
+<Base title={title} description={description} path="/blog" og="blog" schema={schema}>
+  <div class="posts">
+    <h1>{heading}</h1>
+    <ul>
+      {posts.map(({ id, data }) => (
+        <li>
+          <a href={`/blog/${id}`}>
+            <Cover name={data.cover} />
+            <div>
+              <h2>{data.title}</h2>
+              <p>{data.description}</p>
+              <small><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>, {data.readingTime} min de lectura</small>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
