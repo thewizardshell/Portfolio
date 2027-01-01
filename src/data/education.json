@@ -1,0 +1,10 @@
+[
+  {
+    "date": "Mar. 2021 a dic. 2024",
+    "title": "Ingeniería en Computación e Informática",
+    "institution": "Universidad Andrés Bello",
+    "logo": "unab.webp",
+    "description": "Formación en ingeniería de software, inteligencia artificial y bases de datos.",
+    "thesis": { "text": "Mi proyecto de título fue", "label": "DoctorChat", "href": "#doctorchat" }
+  }
+]

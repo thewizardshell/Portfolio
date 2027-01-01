@@ -1,0 +1,54 @@
+{
+  "languages": [
+    { "name": "TypeScript", "icon": "typescript", "text": "Aplicaciones web y APIs" },
+    { "name": "Go", "icon": "go", "link": { "label": "Froggit", "href": "#froggit" } },
+    { "name": "Python", "icon": "python", "text": "Datos, en", "link": { "label": "Banco Ripley", "href": "#experiencia" } },
+    { "name": "Rust", "icon": "rust", "link": { "label": "SettDB", "href": "#settdb" } },
+    { "name": "Lua", "icon": "lua", "text": "Mi entorno, en", "link": { "label": "Dotfiles", "href": "#dotfiles" } }
+  ],
+  "stack": [
+    {
+      "title": "Web y aplicaciones",
+      "items": [
+        { "name": "React", "icon": "react" },
+        { "name": "Next.js", "icon": "nextdotjs" },
+        { "name": "NestJS", "icon": "nestjs" },
+        { "name": "Angular", "icon": "angular" },
+        { "name": "Astro", "icon": "astro" },
+        { "name": "Tailwind CSS", "icon": "tailwindcss" },
+        { "name": "Electron", "icon": "electron" }
+      ]
+    },
+    {
+      "title": "Datos y nube",
+      "items": [
+        { "name": "AWS", "icon": "amazonaws" },
+        { "name": "PostgreSQL", "icon": "postgresql" },
+        { "name": "MongoDB", "icon": "mongodb" },
+        { "name": "Supabase", "icon": "supabase" },
+        { "name": "Firebase", "icon": "firebase" },
+        { "name": "SQL Server", "icon": "microsoftsqlserver" },
+        { "name": "AWS Redshift", "icon": "amazonredshift" }
+      ]
+    },
+    {
+      "title": "IA",
+      "items": [
+        { "name": "Strands Agents", "icon": "strands" },
+        { "name": "LangChain", "icon": "langchain" },
+        { "name": "MCP", "icon": "modelcontextprotocol" },
+        { "name": "AWS Bedrock", "icon": "amazonaws" }
+      ]
+    },
+    {
+      "title": "Entorno",
+      "items": [
+        { "name": "Neovim", "icon": "neovim" },
+        { "name": "Omarchy", "icon": "omarchy" },
+        { "name": "Herdr", "icon": "herdr" },
+        { "name": "tmux", "icon": "tmux" },
+        { "name": "Git", "icon": "git" }
+      ]
+    }
+  ]
+}

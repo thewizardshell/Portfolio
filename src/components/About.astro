@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../lib/images';
+import profile from '../data/profile.json';
+---
+
+<section class="block" id="sobre-mi">
+  <div class="shell">
+    <div class="about">
+      <figure><Image src={image(profile.portrait.image)} alt={profile.portrait.alt} widths={[365, 730, 900]} sizes="(max-width: 800px) 290px, 365px" /></figure>
+      <div class="about-text"><h2>Sobre mí</h2><p>{profile.about.lead}</p><p>{profile.about.body}</p></div>
+    </div>
+  </div>
+</section>

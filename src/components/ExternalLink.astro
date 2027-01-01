@@ -1,0 +1,11 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  context?: string;
+}
+
+const { href, label, context } = Astro.props;
+---
+
+<a class="link" href={href} target="_blank" rel="noopener noreferrer" aria-label={context && `${label}: ${context}`}>{label}</a>

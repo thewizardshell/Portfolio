@@ -1,32 +1,53 @@
-# My Portfolio
+# Portafolio de Vicente Roa
 
-![Banner](https://github.com/user-attachments/assets/4d89a86f-410e-4d0c-b0a2-930781e5927a)
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue) ![Version](https://img.shields.io/badge/version-1.0.0-orange)
+Sitio estático hecho con Astro, publicado en [vctroa.cl](https://vctroa.cl).
 
-## Description
-Welcome to my web portfolio, showcasing my projects and skills in web development. This portfolio is built using modern technologies and industry best practices to provide a seamless user experience.
+## Desarrollo
 
-## Technologies Used
+```sh
+npm install
+npm run dev
+```
 
-- **JavaScript Framework**: React
-- **Web Framework**: Next.js 14.2.14
-- **Typography**: Lucide
-- **Miscellaneous**: Webpack, Module Federation
-- **Web Server**: Next.js 14.2.14
-- **Static Site Generator**: Next.js 14.2.14
-- **PaaS**: Vercel
-- **UI Frameworks**: Radix UI, Tailwind CSS, shadcn/ui
+## Datos
 
-## Badges
+El contenido de la página vive en `src/data`:
 
-| Badge Type         | Badge                                                                                  |
-|--------------------|----------------------------------------------------------------------------------------|
-| Build Status       | ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)            |
-| License            | ![License](https://img.shields.io/badge/license-MIT-blue)                          |
-| Version            | ![Version](https://img.shields.io/badge/version-1.0.0-orange)                      |
-| React              | ![React](https://img.shields.io/badge/React-v17.0.2-blue)                          |
-| Next.js            | ![Next.js](https://img.shields.io/badge/Next.js-v14.2.14-blue)                     |
-| Vercel             | ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-brightgreen)             |
+| Archivo | Contenido |
+| --- | --- |
+| `site.json` | URL, títulos y descripciones para buscadores |
+| `profile.json` | Nombre, cargo, ubicación y "Sobre mí" |
+| `navigation.json` | Enlaces de la cabecera y del menú |
+| `projects.json` | Proyectos: `featured`, `main` y `more` |
+| `experience.json` | Experiencia laboral |
+| `education.json` | Educación |
+| `technologies.json` | Lenguajes y herramientas |
+| `services.json` | Consultoría y servicios |
+| `contact.json` | Textos y destino del formulario |
+| `social.json` | Redes |
 
-## Get In Touch
-Feel free to reach out if you have any questions or feedback. You can find me on [LinkedIn](https://www.linkedin.com/in/vctroa/) 
+Los proyectos con `tagline` aparecen en el índice de la portada.
+
+Las imágenes se nombran en los JSON y se guardan en `src/assets/projects` y `src/assets/logos`, en formato WebP. Los íconos son los SVG de `src/assets/icons`, nombrados sin extensión.
+
+## Blog
+
+Cada artículo es un archivo `.mdx` en `src/content/blog`. El nombre del archivo es su URL.
+
+```yaml
+---
+title: "Título"
+description: "Resumen para la lista y los buscadores"
+date: 2026-01-21
+updated: 2026-02-01 # opcional
+tags: ["Go", "open source"]
+readingTime: 3
+cover: copiloto
+coverAlt: "Descripción de la portada"
+note: "Nota al pie" # opcional
+---
+```
+
+`cover` elige la ilustración animada: `tentaculos`, `rana`, `grafo`, `copiloto`, `gancho`, `capas`, `rastro`, `reparto`, `ventanas`, `lupa` o `terminal`. Cada una es una función de `COVERS`, en `src/scripts/covers.js`.
+
+La imagen para compartir, el sitemap y los datos estructurados se generan a partir de estos campos.

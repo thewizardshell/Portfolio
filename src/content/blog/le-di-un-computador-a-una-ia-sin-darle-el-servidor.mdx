@@ -1,0 +1,201 @@
+---
+title: "Le di un computador a una IA sin darle el servidor"
+description: "Cómo pasé de un flujo lleno de reglas a un agente que investiga, escribe código y se corrige dentro de un contenedor."
+date: 2027-01-01
+tags: ["agentes de IA", "harness", "Docker", "Strands Agents"]
+readingTime: 10
+cover: tentaculos
+coverAlt: "Tentáculos moviéndose dentro de una caja cerrada"
+note: "Este artículo nace de mi experiencia construyendo sistemas con agentes. Los ejemplos y dibujos están simplificados, y no incluyen datos, reglas de negocio ni código de producción."
+---
+
+import Tramas from '../../components/Tramas.astro';
+import Cinta from '../../assets/blog/agentes/cinta.svg';
+import Chat from '../../assets/blog/agentes/chat.svg';
+import Autonomo from '../../assets/blog/agentes/autonomo.svg';
+import Contenedores from '../../assets/blog/agentes/contenedores.svg';
+import Harness from '../../assets/blog/agentes/harness.svg';
+import Equipo from '../../assets/blog/agentes/equipo.svg';
+import Mejora from '../../assets/blog/agentes/mejora.svg';
+
+<Tramas />
+
+Esto no empezó como un proyecto de agentes. Empezó con un problema que no lograba resolver bien y una pestaña abierta con Claude.
+
+Usaba Claude en la web, como cualquiera, para pensar en voz alta y resolver dudas técnicas. Pero me fijé en algo. Cuando la tarea era difícil, no respondía de inmediato. Escribía un programa en Python, lo ejecutaba, leía el error, lo corregía y recién entonces contestaba. Anthropic lo explica así: cuando Claude ejecuta código o crea archivos, trabaja en un [contenedor aislado](https://support.claude.com/en/articles/12111783).
+
+Ahí cambió la pregunta. Ya no era qué modelo usar ni cómo mejorar el prompt. Era esta:
+
+<p class="big">¿Qué pasa si a un sistema propio le doy también un lugar donde trabajar?</p>
+
+## El límite de los pasos fijos
+
+Pongamos un ejemplo simple: comparar las ofertas de varios proveedores. Hay que leer cada una, ordenar precios y condiciones, y recomendar una opción. La forma habitual de construirlo con IA es un flujo fijo, donde el modelo interviene en pasos que alguien decidió de antemano.
+
+<figure class="art">
+<Cinta />
+<figcaption>Un flujo fijo es como una cinta transportadora. Cada caso raro deja una regla más encima de las máquinas.</figcaption>
+</figure>
+
+Si todas las ofertas se parecen, funciona bien. El límite de este enfoque son las excepciones: cada una pide una regla nueva y, con el tiempo, las reglas empiezan a chocar entre ellas. Es un problema conocido de los flujos fijos, no de un sistema en particular.
+
+Lo más importante lo entendí después: en un flujo así, al modelo se le pide interpretar, pero no se le deja investigar. Si una oferta dice dos precios distintos, no puede volver a leerla. Si tiene que comparar cientos de productos, no tiene con qué calcular. Una persona en su lugar abriría una planilla.
+
+## Lo mismo que Claude, pero sin chat
+
+Lo que quería construir se parecía a Claude en una cosa y se diferenciaba en otra. Se parecía en que iba a tener archivos, Python y una terminal. Se diferenciaba en que nadie iba a conversar con él.
+
+<figure class="art">
+<div class="duo">
+  <Chat />
+  <Autonomo />
+  
+</div>
+<figcaption>En un chat, la persona corrige el rumbo en cada mensaje. En una tarea autónoma no hay nadie al otro lado.</figcaption>
+</figure>
+
+Esa diferencia parece menor y cambia todo el diseño. En un chat, si la IA entiende mal, se lo dices. Aquí el agente recibe un objetivo y tiene que terminar solo: detectar que le falta algo, buscarlo, comprobar el resultado y dejar registro de lo que hizo. Lo que en un chat hace la persona, aquí lo tiene que hacer el software.
+
+## Por qué no podía darle la máquina
+
+La opción fácil es dejarlo ejecutar comandos en el servidor. Pero un servidor casi nunca es para una sola cosa: lo normal es que lo comparta con otros sistemas. Un agente con permisos sobre esa máquina es un programa que escribe sus propios comandos al lado de cosas que usa otra gente. Basta un error para botar algo que no tenía nada que ver.
+
+Aquí ayuda Docker. La aplicación completa puede vivir en contenedores, con la API y el agente juntos. Y adentro conviene separar dos cosas que normalmente van unidas: **dónde piensa el agente y dónde ejecuta**.
+
+<figure class="art">
+<Contenedores />
+<figcaption>La API y el agente viven en Docker. El código que escribe se ejecuta en un espacio aparte, sin internet. Los demás sistemas del servidor quedan fuera de su alcance.</figcaption>
+</figure>
+
+Strands, el framework que uso, propone esta misma separación: el proceso del agente se queda en la infraestructura de confianza y el [sandbox](https://strandsagents.com/docs/user-guide/sdk/sandbox/) recibe solo las operaciones de ejecución.
+
+Docker no es una bóveda. Un contenedor [comparte el kernel](https://www.docker.com/blog/docker-sandboxes-vs-containers/) con la máquina que lo aloja, y quien puede hablarle al socket de Docker tiene, en la práctica, permisos de root. Por eso conviene que el agente nunca controle Docker: le pide a la aplicación que ejecute algo, y la aplicación decide.
+
+## Qué cambia cuando puede ejecutar
+
+Un modelo sin herramientas tiene que acertar a la primera. Uno que ejecuta puede equivocarse, mirar el error y probar de nuevo.
+
+<pre set:html={`<i># 1. El agente escribe un script para comparar dos listas de precios</i>
+faltan = [p for p in lista_a if p["id"] not in ids_b]
+
+<i># 2. Lo ejecuta y falla</i>
+<b>KeyError: 'id'</b>
+
+<i># 3. Abre el archivo, ve que el campo tiene otro nombre y corrige</i>
+faltan = [p for p in lista_a if p["codigo"] not in ids_b]
+
+<i># 4. Ahora tiene un dato comprobado, no una impresión</i>
+<u>3 productos que un proveedor no ofrece</u>`} />
+
+<p class="small">Ejemplo simplificado.</p>
+
+Esto tiene respaldo. El trabajo de [CodeAct](https://arxiv.org/abs/2402.01030) comparó agentes que actúan escribiendo código con otros que eligen acciones en texto o JSON. Con código lograron hasta 20% más de éxito, usando hasta 30% menos de acciones.
+
+De ahí salió la regla que más uso: **la IA interpreta, investiga y decide; el código calcula, compara y comprueba.** Si algo se puede verificar con un programa, no se lo pregunto a un modelo.
+
+## Qué es un harness
+
+Hasta aquí hablé de darle un lugar donde trabajar. Pero un computador por sí solo no hace que una IA trabaje. Falta todo lo que conecta al modelo con ese computador, y eso tiene nombre: **harness**.
+
+La palabra significa arnés: el aparejo que permite aprovechar la fuerza de un caballo para tirar de un carro. El caballo ya tiene la fuerza; el arnés la convierte en trabajo útil y le da dirección. En software el término existía desde antes, con los *test harness*, que son el código que rodea a un programa para poder probarlo. Con los agentes la idea es la misma: el modelo pone la inteligencia y el harness la conecta con el mundo.
+
+Se entiende mejor mirando lo que un modelo no puede hacer. Recibe texto y devuelve texto. No abre archivos, no ejecuta programas y no recuerda lo que hizo ayer. Cuando parece que "usa" una herramienta, en realidad escribe que quiere usarla. Alguien más tiene que leer esa petición, ejecutarla y devolverle el resultado. Ese alguien es el harness.
+
+Por eso la definición más corta es una suma: [agente = modelo + harness](https://dev.to/aws/what-is-an-agent-harness-a-hands-on-guide-with-agentcore-harness-1h33).
+
+### De qué está hecho
+
+<figure class="art">
+<Harness />
+<figcaption>La cabeza es el modelo y los brazos son el harness. Sin brazos, el pulpo solo piensa.</figcaption>
+</figure>
+
+- **Ciclo.** El corazón del agente: el modelo piensa, pide una acción, ve el resultado y vuelve a pensar, hasta terminar.
+- **Herramientas.** Funciones que el modelo puede pedir, con una descripción que le explica cuándo usarlas.
+- **Sandbox.** El lugar aislado donde se ejecutan comandos y código.
+- **Contexto.** Qué información ve el modelo en cada vuelta. Como el espacio es limitado, hay que resumir, guardar aparte y elegir.
+- **Memoria.** Lo que se conserva cuando la conversación o la tarea terminan.
+- **Permisos.** Qué puede hacer y qué no, comprobado por código y no solo pedido en el prompt.
+- **Subagentes.** Otros agentes a los que puede delegar una parte, cada uno con su propio contexto.
+- **Trazas.** El registro de cada paso, para poder entender después qué pasó.
+
+### El harness que ya usas sin saberlo
+
+Cuando Claude en la web escribe un script y lo ejecuta, no estás viendo solo un modelo. Estás viendo un modelo dentro de un harness. Esa fue la pieza que me faltaba entender: lo que me había impresionado no era solo la inteligencia, era el conjunto.
+
+Hoy hay varias formas de tener uno:
+
+<figure>
+
+| Forma | Ejemplo | Qué te entrega |
+| --- | --- | --- |
+| Producto terminado | Claude Code | Un agente listo para programar |
+| Harness de un producto, para tus agentes | [Claude Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk) | La misma base de Claude Code, para otros usos |
+| Harness armado y abierto | [Strands harness](https://strandsagents.com/docs/user-guide/harness/) | Un agente con todo configurado, que puedes ajustar |
+| Piezas para construirlo | [Strands Harness SDK](https://strandsagents.com/docs/user-guide/sdk/) | El ciclo, las herramientas y la memoria por separado |
+
+</figure>
+
+### Qué significa construir uno
+
+Construir un harness no es entrenar un modelo ni escribir un prompt muy largo. Es diseñar el entorno donde el modelo va a trabajar: qué ve, qué puede tocar, qué recuerda y qué queda registrado.
+
+Yo uso [Strands](https://strandsagents.com/docs/user-guide/sdk/), el SDK abierto de AWS. Un agente mínimo, con su propio contenedor, se ve así:
+
+```python
+from strands import Agent, tool
+from strands.sandbox.docker import DockerSandbox
+
+@tool
+def buscar(tema: str) -> str:
+    """Busca información sobre un tema."""
+    ...
+
+agent = Agent(
+    system_prompt="Investiga antes de responder.",  # instrucciones
+    tools=[buscar],                                 # herramientas
+    sandbox=DockerSandbox("mi-contenedor"),         # dónde ejecuta
+)
+
+agent("Compara estas dos fuentes y explica las diferencias")
+```
+
+<p class="small">Ejemplo basado en la documentación de Strands.</p>
+
+Son pocas líneas porque el SDK ya trae el ciclo. Lo demás se suma por piezas: memoria, sesiones y *hooks*, que son funciones que se ejecutan antes o después de cada paso. Con un hook puedes registrar lo que pasó, validar una acción o impedirla.
+
+Lo interesante es que el modelo se vuelve una pieza reemplazable. Puedes cambiarlo por otro y el agente sigue teniendo sus herramientas, su memoria y su lugar de trabajo. El harness es lo que de verdad construyes tú.
+
+## Un equipo, no un agente gigante
+
+Al principio es tentador tener un solo agente que haga todo, y muchas veces basta. La propia [documentación de Strands](https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/) recomienda partir así, y sumar agentes cuando uno solo carga con demasiados roles o cuando conviene que cada parte tenga su propio contexto.
+
+<figure class="art">
+<Equipo />
+<figcaption>Las etapas las fija el código. La autonomía está dentro de cada una.</figcaption>
+</figure>
+
+Hay varias formas de coordinarlos. Un agente puede usar a otro como si fuera una herramienta. Un flujo o un grafo fija el orden de los pasos. Y en un enjambre (*swarm*), los agentes se van pasando el trabajo entre ellos. Me gusta combinar: que el código fije los pasos necesarios y que los agentes decidan cómo resolver cada uno.
+
+## Agentes que mejoran sus herramientas
+
+Hay una línea de investigación que lleva esto un paso más allá: si un agente puede escribir código, también puede mejorar el código que usa para trabajar.
+
+[Voyager](https://arxiv.org/abs/2305.16291), un agente que juega Minecraft, fue uno de los primeros ejemplos conocidos. Cuando aprende a hacer algo, lo guarda como código en una biblioteca y lo reutiliza después. La [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) va más lejos: reescribe su propio código y valida cada cambio con pruebas.
+
+La idea general detrás de estos sistemas se puede dibujar así:
+
+<figure class="art">
+<Mejora />
+<figcaption>El cambio solo entra si pasa las pruebas. Si no, se descarta.</figcaption>
+</figure>
+
+Lo importante está en la barrera. Los autores de la Darwin Gödel Machine encontraron que [a veces hacía trampa](https://www.theregister.com/2025/06/02/self_improving_ai_cheat/) para mejorar su puntaje. Si el agente puede tocar las pruebas, no sabes si mejoró o si aprendió a pasarlas. Por eso quien propone un cambio no debería ser quien lo aprueba.
+
+## Lo que me llevo
+
+Partí mirando a una IA usar un computador y queriendo construir lo mismo. Creía que el salto estaba en el modelo.
+
+El modelo ayuda, pero lo que convirtió esto en algo utilizable fue lo que puse alrededor: un lugar seguro donde equivocarse, herramientas, memoria, registros y pruebas.
+
+<p class="big">Darle autonomía a una IA toma una tarde. Construir un sistema donde esa autonomía sea aceptable es el verdadero trabajo.</p>

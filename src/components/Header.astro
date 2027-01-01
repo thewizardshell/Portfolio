@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.webp';
+import navigation from '../data/navigation.json';
+import profile from '../data/profile.json';
+
+interface Props {
+  path: string;
+}
+
+const home = Astro.props.path === '/' ? '#inicio' : '/';
+---
+
+<header class="top">
+  <div class="shell nav">
+    <a href={home} class="logo" aria-label={`${profile.handle} ${profile.name}, inicio`}><Image src={logo} alt="" width={32} height={32} densities={[1, 2]} loading="eager" />{profile.handle}</a>
+    <nav class="nav-links" aria-label="Principal">
+      {navigation.header.map((link) => <a href={link.href}>{link.label}</a>)}
+      <i class="marker" aria-hidden="true"></i>
+      <a href={navigation.contact.href} class="nav-contact">{navigation.contact.label}</a>
+    </nav>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú">
+    {[...navigation.menu, navigation.contact].map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+</div>

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+import { image } from '../lib/images';
+import projects from '../data/projects.json';
+---
+
+<section class="block" id="proyectos">
+  <div class="shell">
+    <h2>Proyectos</h2>
+    <div class="leads">
+      {projects.featured.map((p) => {
+        const shot = image(`projects/${p.image}`);
+        return (
+          <article class="lead" id={p.id}>
+            <div class="terminal">
+              {p.stillImage
+                ? <img id={`${p.id}-gif`} src={shot.src} data-still={image(`projects/${p.stillImage}`).src} alt={p.imageAlt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+                : <Image src={shot} alt={p.imageAlt} widths={[480, 800, 1200]} sizes="(max-width: 800px) 88vw, 620px" />}
+            </div>
+            <div class="lead-name"><Image src={image(`projects/${p.logo}`)} alt="" height={84} densities={[1, 2]} /><h3>{p.name}</h3></div>
+            <p>{p.description}</p>
+            <dl class="facts">
+              {p.facts.map((f) => (
+                <div><dt>{f.label}</dt><dd class:list={[{ tec: f.icon }]}>{f.icon && <Icon name={f.icon} />}{f.value}</dd></div>
+              ))}
+            </dl>
+            {p.links.length > 0 && <div class="links">{p.links.map((l) => <ExternalLink {...l} context={p.name} />)}</div>}
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="pieces">
+      {projects.main.map((p) => (
+        <article class="piece" id={p.id}>
+          <a class="panel shot" href={p.link.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><Image src={image(`projects/${p.image}`)} alt={`Captura de ${p.name}`} widths={[480, 800, 1100]} sizes="(max-width: 800px) 88vw, 620px" /></a>
+          <div class="piece-head"><h3>{p.name}</h3><span>{p.date}</span></div>
+          <p>{p.description}</p>
+          <ExternalLink {...p.link} />
+        </article>
+      ))}
+    </div>
+
+    <h3 class="more-title">Más proyectos</h3>
+    <div class="more">
+      {projects.more.map((p) => (
+        <article id={p.id}>
+          {p.scene
+            ? <div class="panel dither" data-scene={p.scene} aria-hidden="true"><canvas></canvas></div>
+            : <a class="panel shot" href={p.link.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><Image src={image(`projects/${p.image}`)} alt={`Captura de ${p.name}`} widths={[310, 620]} sizes="(max-width: 480px) 88vw, (max-width: 800px) 44vw, 300px" /></a>}
+          <h4>{p.name}</h4><span>{p.date}</span>
+          <p>{p.description}</p>
+          <ExternalLink {...p.link} context={p.name} />
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

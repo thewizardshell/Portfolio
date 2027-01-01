@@ -1,0 +1,27 @@
+---
+import contact from '../data/contact.json';
+import navigation from '../data/navigation.json';
+import profile from '../data/profile.json';
+import social from '../data/social.json';
+---
+
+<footer>
+  <div class="shell foot">
+    <div class="foot-lead">
+      <a class="foot-contact" href={navigation.contact.href}>{contact.title}</a>
+      <p>{profile.name}, {profile.jobTitle}. {profile.location.label}.</p>
+    </div>
+    <nav aria-label="Secciones">
+      <h2>Portafolio</h2>
+      {navigation.menu.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <nav aria-label="Redes">
+      <h2>En línea</h2>
+      {social.map((link) => <a href={link.href} target="_blank" rel="me noopener noreferrer">{link.label}</a>)}
+    </nav>
+  </div>
+  <div class="foot-art dither" id="fondo" aria-hidden="true"><canvas></canvas></div>
+  <div class="foot-end">
+    <div class="shell"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#inicio">Volver arriba</a></div>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+{
+  "header": [
+    { "label": "Proyectos", "href": "/#proyectos" },
+    { "label": "Sobre mí", "href": "/#sobre-mi" },
+    { "label": "Experiencia", "href": "/#experiencia" },
+    { "label": "Servicios", "href": "/#servicios" },
+    { "label": "Blog", "href": "/blog" }
+  ],
+  "menu": [
+    { "label": "Proyectos", "href": "/#proyectos" },
+    { "label": "Sobre mí", "href": "/#sobre-mi" },
+    { "label": "Experiencia", "href": "/#experiencia" },
+    { "label": "Educación", "href": "/#educacion" },
+    { "label": "Tecnologías", "href": "/#tecnologias" },
+    { "label": "Servicios", "href": "/#servicios" },
+    { "label": "Blog", "href": "/blog" }
+  ],
+  "contact": { "label": "Contacto", "href": "/contacto" }
+}

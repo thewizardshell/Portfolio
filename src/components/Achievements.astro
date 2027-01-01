@@ -1,0 +1,13 @@
+---
+import Chips from './Chips.astro';
+
+interface Props {
+  achievements: string[];
+  technologies: { name: string; icon: string }[];
+}
+
+const { achievements, technologies } = Astro.props;
+---
+
+<ul class="did">{achievements.map((item) => <li>{item}</li>)}</ul>
+{technologies.length > 0 && <Chips items={technologies} />}

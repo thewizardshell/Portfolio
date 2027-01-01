@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbSchema, pageSchema } from '../lib/schema';
+import contact from '../data/contact.json';
+import services from '../data/services.json';
+import site from '../data/site.json';
+
+const { title, description } = site.pages.contact;
+const options = [contact.defaultService, services.consulting.title, ...services.development.map((s) => s.title)];
+const schema = [
+  pageSchema('ContactPage', '/contacto', title, description),
+  breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Contacto', path: '/contacto' }]),
+];
+---
+
+<Base title={title} description={description} path="/contacto" og="contacto" bodyClass="contacting" schema={schema}>
+  <section class="contact-page" aria-labelledby="contacto-titulo">
+    <div class="contact-art dither" id="carta" aria-hidden="true"><canvas></canvas></div>
+    <div class="contact-body">
+      <h1 id="contacto-titulo">{contact.title}</h1>
+      <p class="contact-intro">{contact.intro}</p>
+      <form id="formulario" action={contact.formAction} method="POST" data-sending={contact.sending} data-success={contact.success} data-error={contact.error}>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden />
+        <div class="two">
+          <label>Nombre<input type="text" name="nombre" autocomplete="name" required /></label>
+          <label>Correo<input type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <label>Servicio<select name="servicio">{options.map((o) => <option>{o}</option>)}</select></label>
+        <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
+        <button type="submit">{contact.button}</button>
+      </form>
+      <p class="status" id="estado" role="status"></p>
+      <p class="contact-alt">{contact.alternative.text} <a href={contact.alternative.href} target="_blank" rel="noopener noreferrer">{contact.alternative.label}</a>.</p>
+    </div>
+  </section>
+</Base>

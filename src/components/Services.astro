@@ -1,0 +1,39 @@
+---
+import navigation from '../data/navigation.json';
+import services from '../data/services.json';
+
+const { consulting, development } = services;
+const list = new Intl.ListFormat('es', { type: 'conjunction' });
+
+/** Une los ejemplos con comas e "y", conservando cada uno como enlace. */
+const examples = (items: { label: string; href: string }[]) =>
+  list.formatToParts(items.map((_, i) => String(i))).map((part) =>
+    part.type === 'element' ? items[Number(part.value)] : part.value,
+  );
+---
+
+<section class="block" id="servicios">
+  <div class="shell">
+    <h2>Servicios</h2>
+    <article class="consult">
+      <div class="panel dither" data-scene={consulting.scene} aria-hidden="true"><canvas></canvas></div>
+      <div>
+        <h3>{consulting.title}</h3>
+        <p>{consulting.description}</p>
+        <dl>{consulting.areas.map((a) => <div><dt>{a.title}</dt><dd>{a.description}</dd></div>)}</dl>
+        <a class="solid" href={navigation.contact.href}>{consulting.button}</a>
+      </div>
+    </article>
+    <h3 class="more-title">{services.developmentTitle}</h3>
+    <ul class="services">
+      {development.map((s) => (
+        <li>
+          <div class="panel dither" data-scene={s.scene} aria-hidden="true"><canvas></canvas></div>
+          <h3>{s.title}</h3>
+          <p>{s.description}</p>
+          <p class="seen">{'Ejemplos: '}{examples(s.examples).map((e) => (typeof e === 'string' ? e : <a href={e.href}>{e.label}</a>))}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

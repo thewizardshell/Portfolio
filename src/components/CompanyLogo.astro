@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../lib/images';
+
+interface Props {
+  file: string;
+}
+---
+
+<span class="company-logo"><Image src={image(`logos/${Astro.props.file}`)} alt="" /></span>

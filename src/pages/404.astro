@@ -1,0 +1,15 @@
+---
+import '../styles/blog.css';
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import site from '../data/site.json';
+
+const { title, heading, description } = site.pages.notFound;
+---
+
+<Base title={title} description={description} path="/404" og="inicio" noindex>
+  <section class="post-top">
+    <div><h1>{heading}</h1><p>{description}</p><p><a class="link" href="/">Ir al inicio</a></p></div>
+    <Cover name="lupa" />
+  </section>
+</Base>

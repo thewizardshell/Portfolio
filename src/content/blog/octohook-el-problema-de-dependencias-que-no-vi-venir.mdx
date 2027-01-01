@@ -1,3 +1,13 @@
+---
+title: "El problema de dependencias que no vi venir construyendo Octohook"
+description: "Empecé asumiendo que la relación entre archivos y tests era simple. No lo era. El camino de N:1 a N:N y cómo resolverlo con un grafo de dependencias."
+date: 2025-12-15
+tags: ["Go", "open source", "algoritmos"]
+readingTime: 5
+cover: grafo
+coverAlt: "Un grafo donde el cambio en un nodo avanza hacia los que dependen de él"
+---
+
 Octohook es un proyecto en el que estoy trabajando: un runner de tests inteligente que solo ejecuta los tests afectados por los archivos que cambiaste. La idea es simple, pero llegar a implementarla bien me hizo chocar con un problema que no vi venir.
 
 ## El modelo mental con el que empecé

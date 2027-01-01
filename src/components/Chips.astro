@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { name: string; icon: string }[];
+}
+---
+
+<ul class="chips">
+  {Astro.props.items.map((item) => <li><Icon name={item.icon} />{item.name}</li>)}
+</ul>

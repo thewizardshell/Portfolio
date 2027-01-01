@@ -1,0 +1,22 @@
+---
+import Chips from './Chips.astro';
+import technologies from '../data/technologies.json';
+---
+
+<section class="block" id="tecnologias">
+  <div class="shell">
+    <h2>Tecnologías</h2>
+    <ul class="langs">
+      {technologies.languages.map((l) => (
+        <li>
+          <div class="dither lang" data-icon={l.icon} aria-hidden="true"><canvas></canvas></div>
+          <h3>{l.name}</h3>
+          <p>{l.text}{l.link && <>{' '}<a href={l.link.href}>{l.link.label}</a></>}</p>
+        </li>
+      ))}
+    </ul>
+    <dl class="stack">
+      {technologies.stack.map((group) => <div><dt>{group.title}</dt><dd><Chips items={group.items} /></dd></div>)}
+    </dl>
+  </div>
+</section>

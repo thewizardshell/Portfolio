@@ -1,0 +1,28 @@
+{
+  "name": "Vicente Roa",
+  "fullName": "Vicente Roa Carreño",
+  "handle": "vctroa.",
+  "jobTitle": "Tech Lead",
+  "headline": "Tech Lead. Construyo agentes de IA y software a medida.",
+  "location": {
+    "label": "Santiago, Chile",
+    "city": "Santiago",
+    "country": "CL",
+    "timeZone": "America/Santiago"
+  },
+  "worksFor": "Romero y Asociados",
+  "alumniOf": "Universidad Andrés Bello",
+  "knowsAbout": [
+    "Ingeniería de software",
+    "Agentes de inteligencia artificial",
+    "Sistemas multiagente",
+    "Arquitectura de software",
+    "Ingeniería de datos",
+    "LegalTech"
+  ],
+  "portrait": { "image": "retrato.webp", "alt": "Retrato de Vicente Roa" },
+  "about": {
+    "lead": "Soy ingeniero en Computación e Informática y Tech Lead. Me interesa construir sistemas capaces de razonar, planificar y actuar de forma autónoma.",
+    "body": "Actualmente lidero iniciativas tecnológicas en LegalTech. Trabajo en la intersección de la arquitectura de software, la inteligencia artificial y la ingeniería de datos. En mis proyectos personales desarrollo herramientas para programadores, aplicaciones nativas y utilidades de terminal. Mi entorno diario es Neovim sobre Omarchy, y escribo sobre decisiones técnicas y lo que aprendo construyendo software."
+  }
+}

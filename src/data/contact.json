@@ -1,0 +1,11 @@
+{
+  "title": "Contáctame",
+  "intro": "Cuéntame qué necesitas construir, automatizar o revisar.",
+  "formAction": "https://formspree.io/f/mvgqanww",
+  "defaultService": "No estoy seguro todavía",
+  "button": "Enviar mensaje",
+  "sending": "Enviando",
+  "success": "Mensaje enviado. Te responderé al correo que dejaste.",
+  "error": "El mensaje no se envió. Revisa tu conexión e inténtalo de nuevo, o escríbeme por LinkedIn.",
+  "alternative": { "text": "También estoy en", "label": "LinkedIn", "href": "https://www.linkedin.com/in/vctroa/" }
+}

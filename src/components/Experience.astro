@@ -1,0 +1,25 @@
+---
+import Achievements from './Achievements.astro';
+import CompanyLogo from './CompanyLogo.astro';
+import experience from '../data/experience.json';
+---
+
+<section class="block" id="experiencia">
+  <div class="shell">
+    <h2>Experiencia</h2>
+    <ol class="history">
+      {experience.map((job) => (
+        <li class="role">
+          <time>{job.date}</time>
+          <CompanyLogo file={job.logo} />
+          <div class="who"><h3>{job.company}</h3><p>{job.subtitle}</p></div>
+          <div class="what">
+            {job.positions.length > 1
+              ? <ol class="path">{job.positions.map((p) => <li><h4>{p.title} <time>{p.date}</time></h4><Achievements {...p} /></li>)}</ol>
+              : <Achievements {...job.positions[0]} />}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
